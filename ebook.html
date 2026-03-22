@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te Amé Incluso Cuando Todo Decía Que No Debía</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family: 'Inter', sans-serif;
+    background:#f4f1ea;
+    color:#222;
+}
+
+/* CONTENEDOR */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* TITULO */
+.titulo{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.titulo h1{
+    font-family: 'Playfair Display', serif;
+    font-size:2.8em;
+    margin:0;
+}
+
+.titulo p{
+    color:#555;
+}
+
+/* LIBRO */
+.book{
+    display:flex;
+    gap:20px;
+    background:#e8e2d6;
+    border-radius:10px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    overflow:hidden;
+}
+
+/* PAGINAS */
+.page{
+    width:50%;
+    padding:30px;
+    background:#fffdf7;
+    position:relative;
+}
+
+.page::before{
+    content:"";
+    position:absolute;
+    top:0;
+    right:-10px;
+    width:20px;
+    height:100%;
+    background:linear-gradient(to right, rgba(0,0,0,0.1), transparent);
+}
+
+.page h2{
+    font-family: 'Playfair Display', serif;
+}
+
+.page p{
+    line-height:1.6;
+    color:#333;
+}
+
+/* COMPRA */
+.compra{
+    margin-top:40px;
+    text-align:center;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.precio{
+    font-size:2em;
+    margin:10px 0;
+    font-weight:bold;
+}
+
+/* INPUT */
+input{
+    width:70%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+/* BOTON */
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:14px 30px;
+    background:#222;
+    color:white;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#444;
+}
+
+/* WHATS */
+.whatsapp{
+    margin-top:20px;
+    color:#555;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+    .book{
+        flex-direction:column;
+    }
+
+    .page{
+        width:100%;
+    }
+
+    input{
+        width:90%;
+    }
+}
+.whatsapp-float{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    font-size: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.whatsapp-float:hover{
+    transform: scale(1.1);
+    background: #1ebe5d;
+}
+.whatsapp-float i{
+    font-size: 30px;
+}
+</style>
+
+<script>
+function comprar(){
+    let correo = document.getElementById("correo").value;
+
+    if(correo === ""){
+        alert("Por favor ingresa tu correo");
+        return;
+    }
+
+    localStorage.setItem("correo_cliente", correo);
+
+    window.location.href = "https://mpago.la/1ZqyMjU";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="titulo">
+        <h1>Te Amé Incluso Cuando Todo Decía Que No Debía</h1>
+        <p>Una historia real sobre amor, errores y crecimiento</p>
+    </div>
+
+    <!-- LIBRO -->
+    <div class="book">
+
+        <!-- PAGINA IZQUIERDA -->
+        <div class="page">
+            <h2>Prólogo</h2>
+            <p>
+            Tal vez desde que dejamos de preguntarnos cómo estábamos.
+            Tal vez desde que las pequeñas cosas empezaron a importar más que nosotros.
+
+            Porque eso es lo que nadie te dice…
+            Que el amor no siempre salva.
+            </p>
+
+            <p>
+            No fue un momento perfecto.
+            No hubo música de fondo ni una escena de película.
+            Fue algo más simple… pero también más real.
+            </p>
+        </div>
+
+        <!-- PAGINA DERECHA -->
+        <div class="page">
+            <h2>Inicio</h2>
+            <p>
+            La primera vez que la vi, no estaba sola.
+            Siempre estaba con ellas.
+
+            No era de esas personas que llaman la atención de inmediato.
+            Pero había algo…
+            Algo que no supe explicar en ese momento.
+            </p>
+
+            <p>
+            Y sin darme cuenta…
+            empecé a querer saber más de ella.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- COMPRA -->
+    <div class="compra">
+        <h2>Consigue el ebook completo</h2>
+        <div class="precio">$60 MXN</div>
+
+        <p>Ingresa tu correo para recibir el PDF:</p>
+        <input type="email" id="correo" placeholder="Tu correo electrónico">
+
+        <br>
+        <button class="btn" onclick="comprar()">Comprar ahora</button>
+
+        <div class="whatsapp">
+            
+            Envía tu comprobante y recibirás el ebook
+        </div>
+    </div>
+
+</div>
+<a href="https://wa.me/5217711151929?text=Hola,%20quiero%20comprar%20tu%20ebook" 
+   class="whatsapp-float" target="_blank">
+   <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>
